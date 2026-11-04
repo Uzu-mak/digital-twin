@@ -566,6 +566,8 @@ With no storage settings, everything runs on local files; no Redis needed.
 | `NEXT_PUBLIC_API_URL` | Frontend | Backend URL (default `http://localhost:8000`) |
 
 **Production (Vercel backend):** `KNOWLEDGE_STORE_BACKEND=redis`, `SESSION_STORE_BACKEND=redis`, `REDIS_URL`, `OPENAI_API_KEY`, `CORS_ORIGINS=https://digital-twin-theta-gules.vercel.app`.
+
+**Reading list and goals:** papers read and goals are added on the private `/manage` page of the web app and stored in Redis (key `digital-twin:journal:entries`), so they appear on the site and in the Twin's answers without a redeploy. Set `TWIN_ADMIN_TOKEN` (24+ random characters) on the backend to turn editing on; the page sends it as a bearer token and the API compares it in constant time. Public: `GET /journal`. Admin: `POST /journal/verify`, `POST /journal`, `PUT /journal/{id}`, `DELETE /journal/{id}`.
 **GitHub Actions:** repository secret `REDIS_URL`. The workflow's built-in token handles GitHub access.
 
 ---

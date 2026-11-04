@@ -7,6 +7,7 @@ import {
   Network,
   Workflow,
 } from "lucide-react";
+import Journal from "@/components/journal";
 import ProjectDirectory from "@/components/project-directory";
 import Twin from "@/components/twin";
 
@@ -72,6 +73,7 @@ export default function Home() {
             <a href="#about">About</a>
             <a href="#work">Selected work</a>
             <a href="#expertise">Expertise</a>
+            <a href="#reading">Reading &amp; goals</a>
             <a href="#digital-twin">Digital Twin</a>
           </nav>
           <a className="nav-contact" href="#contact">
@@ -339,12 +341,28 @@ export default function Home() {
         </section>
 
         <section
+          className="content-section journal-section"
+          id="reading"
+          aria-labelledby="reading-title"
+        >
+          <div className="section-heading">
+            <p className="eyebrow">05 / READING &amp; GOALS</p>
+            <h2 id="reading-title">What I&apos;m reading, and where I&apos;m headed.</h2>
+            <p className="section-intro">
+              Papers I&apos;ve read with my own takeaways, and the goals I&apos;m
+              working toward.
+            </p>
+          </div>
+          <Journal />
+        </section>
+
+        <section
           className="content-section twin-section-wrap"
           id="digital-twin"
           aria-labelledby="twin-title"
         >
           <div className="section-heading twin-intro">
-            <p className="eyebrow">05 / CONVERSATION</p>
+            <p className="eyebrow">06 / CONVERSATION</p>
             <h2 id="twin-title">Ask my Digital Twin.</h2>
             <p>
               Explore my background, areas of focus, and the work documented
@@ -360,7 +378,7 @@ export default function Home() {
           aria-labelledby="contact-title"
         >
           <div>
-            <p className="eyebrow">06 / CONTACT</p>
+            <p className="eyebrow">07 / CONTACT</p>
             <h2 id="contact-title">Let’s talk about thoughtful engineering.</h2>
           </div>
           <div className="contact-links">
