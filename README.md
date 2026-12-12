@@ -15,7 +15,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Upstash Redis](https://img.shields.io/badge/Upstash-Redis-DC382D?logo=redis&logoColor=white)
 ![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991?logo=openai&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-every_6h-2088FF?logo=githubactions&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-every_48h-2088FF?logo=githubactions&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-104-brightgreen?logo=pytest&logoColor=white)
 
 [**Try it**](https://digital-twin-theta-gules.vercel.app) · [Architecture](#architecture) · [How sync works](#self-updating-knowledge-from-github) · [Run locally](#run-it-locally) · [Operations guide](docs/github-sync.md)
@@ -74,7 +74,7 @@ Atomic snapshot publishing, rollback, a sync lock, prompt-injection-aware retrie
 | 🧠 | Evidence sources per answer | **7** max | `retrieval.py` |
 | 📏 | Evidence context per answer | **12,000** chars (2,200 per source) | `retrieval.py` |
 | 📄 | Docs ingested per repository | **6** max, **150 KB** each | `github_catalog.py` |
-| 🔄 | Sync cadence | every **6 hours** + on demand | `.github/workflows/sync-github.yml` |
+| 🔄 | Sync cadence | every **48 hours** + on demand | `.github/workflows/sync-github.yml` |
 | ⚡ | New data visible after a sync | within **~5 min** (CDN `s-maxage=300`) | `server.py` |
 | 💬 | Session lifetime / length | **60 min** idle, **20** turns | `storage.py` |
 | 🤖 | Model call budget | **30 s** timeout, **2** retries | `server.py` |
@@ -149,7 +149,7 @@ flowchart TB
     subgraph dt["Digital Twin · Software System"]
         web["<b>Web App</b><br/><i>[Next.js 16 · React 19]</i><br/>Portfolio, project directory,<br/>chat UI · hosted on Vercel"]
         api["<b>API</b><br/><i>[FastAPI · Python 3.12]</i><br/>/chat · /projects · /health<br/>serverless on Vercel"]
-        sync["<b>Sync Job</b><br/><i>[Python CLI]</i><br/>Ingests repos, publishes snapshots<br/>GitHub Actions, every 6 h"]
+        sync["<b>Sync Job</b><br/><i>[Python CLI]</i><br/>Ingests repos, publishes snapshots<br/>GitHub Actions, every 48 h"]
         redis[("<b>Data Store</b><br/><i>[Upstash Redis]</i><br/>Sessions · catalog ·<br/>documents by commit")]
     end
 
@@ -179,7 +179,7 @@ flowchart TB
 |---|---|---|---|
 | **Web App** | Next.js 16, React 19, TypeScript | Vercel | Portfolio UI, searchable project directory, embedded chat; calls the API via `NEXT_PUBLIC_API_URL` |
 | **API** | FastAPI, Python 3.12 | Vercel (serverless) | Validates requests, manages sessions, retrieves evidence, calls the LLM, serves the directory |
-| **Sync Job** | Python CLI (`sync_github.py`) | GitHub Actions, cron `0 */6 * * *` | Discovers public repos, stores docs by commit, publishes catalog snapshots |
+| **Sync Job** | Python CLI (`sync_github.py`) | GitHub Actions, cron `0 0 */2 * *` (every 48 h) | Discovers public repos, stores docs by commit, publishes catalog snapshots |
 | **Data Store** | Upstash Redis | Upstash | Shared state for stateless functions: sessions, catalog, documents |
 
 ### Level 3 · Components of the API
@@ -301,7 +301,7 @@ Lexical ranking is deliberate: the corpus is small (a few READMEs per repository
 ```mermaid
 sequenceDiagram
     autonumber
-    participant C as GitHub Actions<br/>(cron, every 6 h)
+    participant C as GitHub Actions<br/>(cron, every 48 h)
     participant J as Sync Job
     participant G as GitHub API
     participant D as Redis

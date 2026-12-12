@@ -38,7 +38,7 @@ Where the catalog goes depends on `KNOWLEDGE_STORE_BACKEND`. With `local` (the d
 
 ## Automatic synchronization
 
-A GitHub Actions workflow (`.github/workflows/sync-github.yml`) runs the sync every 6 hours and on demand, publishing to Redis. See [`docs/github-sync.md`](../docs/github-sync.md) for the architecture, required secrets, status and rollback commands, and troubleshooting.
+A GitHub Actions workflow (`.github/workflows/sync-github.yml`) runs the sync every 48 hours and on demand, publishing to Redis. See [`docs/github-sync.md`](../docs/github-sync.md) for the architecture, required secrets, status and rollback commands, and troubleshooting.
 
 ## Vercel deployment
 

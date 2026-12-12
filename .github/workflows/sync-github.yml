@@ -6,7 +6,9 @@ name: Sync GitHub catalog
 
 on:
   schedule:
-    - cron: "0 */6 * * *" # every 6 hours (UTC); runs from the default branch
+    # Every second day at 00:00 UTC. Cron day-of-month steps restart each month,
+    # so gaps are 1 or 2 days rather than exactly 48 hours.
+    - cron: "0 0 */2 * *"  # runs from the default branch
   workflow_dispatch:
     inputs:
       allow_empty:
@@ -44,7 +46,7 @@ jobs:
       PYTHONUNBUFFERED: "1"
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Check required secrets
         run: |
@@ -54,9 +56,10 @@ jobs:
           fi
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v6
+        uses: astral-sh/setup-uv@v7
 
       - name: Install backend dependencies
+        id: deps
         run: uv sync --frozen
 
       - name: Show published catalog before sync
@@ -76,5 +79,7 @@ jobs:
           uv run --frozen python sync_github.py "${args[@]}"
 
       - name: Show published catalog after sync
-        if: always()
+        # Skip when dependencies were not installed, so uv is not run
+        # against an environment that does not exist.
+        if: always() && steps.deps.outcome == 'success'
         run: uv run --frozen python sync_github.py --status

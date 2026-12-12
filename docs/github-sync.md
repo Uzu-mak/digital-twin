@@ -5,7 +5,7 @@ A scheduled GitHub Actions job keeps the portfolio's project directory and the D
 ## How it fits together
 
 ```
-GitHub API ──► sync_github.py (GitHub Actions, every 6 h) ──► Upstash Redis ──► FastAPI on Vercel
+GitHub API ──► sync_github.py (GitHub Actions, every 48 h) ──► Upstash Redis ──► FastAPI on Vercel
                                                                     │                 ├─ GET /projects
                                                                     │                 └─ POST /chat
 ```
@@ -32,7 +32,7 @@ Safeguards:
 
 ### Already in the repository
 
-- The workflow `.github/workflows/sync-github.yml` runs at minute 0 every 6 hours (UTC) and on manual dispatch.
+- The workflow `.github/workflows/sync-github.yml` runs at 00:00 UTC every 48 hours and on manual dispatch. Cron day-of-month steps restart each month, so gaps between runs are 1 or 2 days rather than exactly 48 hours. Trigger an immediate sync with `workflow_dispatch` from the Actions tab.
 - It authenticates to GitHub with the workflow's built-in token (read-only; 1,000 API requests/hour).
 - Defaults: username `Uzu-mak`; featured repositories AegisOps, Consultinp-app and CareerOps.
 
